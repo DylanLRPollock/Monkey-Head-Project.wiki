@@ -1,28 +1,34 @@
-# Getting Started — Monkey‑Head‑Project (HueyOS)
+# Getting Started - Monkey-Head-Project (HueyOS)
 
-**Status date:** 2025‑10‑25  
+**Status date:** 2025-10-25  
 **Scope:** First install + first run on reference hardware (UEFI, amd64)  
 **Audience:** Builders who want a working HueyOS baseline, fast.
 
-> HueyOS is a modular AI/OS for robotics. It favors offline‑first operation, a unified memory model, and a constitutional governance design (“Cloud Pyramid”). You can run HueyOS on one box or spread it across several nodes.
+> HueyOS is a modular AI/OS for robotics. It favors offline-first operation, a unified memory model, and a constitutional governance design (“Cloud Pyramid”). You can run HueyOS on one box or spread it across several nodes.
 
 ---
 
 ## At a glance
 
-- **Reference OS:** Debian 13.0 “Trixie” (UEFI‑only, amd64).  
-- **Near‑term update:** **October 31, 2025** — kernel jump to **6.17.x**, Python **3.14.x**, early **Forky** pathfinders, memory/governance refinements. This page stays valid; expect small deltas called out here later.
-- **Default mode:** Offline‑first; optional APIs allowed.
-- **Governance motto:** *Decentralize decision‑making, unify memory.*
+- **Reference OS:** Debian 13.0 “Trixie” (UEFI-only, amd64).  
+- **Near-term update:** **October 31, 2025** - kernel jump to **6.17.x**, Python **3.14.x**, early **Forky** pathfinders, memory/governance refinements. This page stays valid; expect small deltas called out here later.
+- **Default mode:** Offline-first; optional APIs allowed.
+- **Governance motto:** *Decentralize decision-making, unify memory.*
 
 ```mermaid
 flowchart TD
-  U[You] --> P[Huey‑Portal<br/>(iMac 5K, Debian)]
-  P --> C[Huey Core<br/>(BD795I‑SE ITX)]
-  C --> L[Huey‑Legacy<br/>(Robot Shell)]
-  C --> H[Huey‑Hub<br/>(MBP 2017, Win10)]
-  C --> S[Storage Hub<br/>(Supermicro X9QRI‑F+)]
+  U[You]
+  P["Huey-Portal\n(iMac 5K, Debian)"]
+  C["Huey Core\n(BD795I-SE ITX)"]
+  L["Huey-Legacy\n(Robot Shell)"]
+  H["Huey-Hub\n(MBP 2017, Win10)"]
+  S["Storage Hub\n(Supermicro X9QRI-F+)"]
+  U --> P --> C
+  C --> L
+  C --> H
+  C --> S
 ```
+
 
 ---
 
@@ -30,32 +36,32 @@ flowchart TD
 
 You can use anything amd64 + UEFI. These are the current “it just works” references:
 
-- **Huey‑Portal:** iMac 5K (2017), Debian 13.0 “Trixie”, 48 GB RAM — universal display, light hub.
-- **Huey Core:** Minisforum **BD795I‑SE** (Ryzen 9 7945HX, DDR5 5200), NVMe Optane M10 modules — main compute.
-- **Huey‑Legacy:** Robot shell (currently paused; optional head/IO testing).
-- **Huey‑Hub:** MacBook Pro 2017 (Win10) — quick file hops and tooling.
-- **Storage Hub:** Supermicro **X9QRI‑F+** (quad Xeon) — archival/cold storage and lab data.
-- **Huey‑Portable:** ASUS BR1100FKA 11.6″ 2‑in‑1 (N4500, LTE) — always‑connected field node (Debian).
+- **Huey-Portal:** iMac 5K (2017), Debian 13.0 “Trixie”, 48 GB RAM - universal display, light hub.
+- **Huey Core:** Minisforum **BD795I-SE** (Ryzen 9 7945HX, DDR5 5200), NVMe Optane M10 modules - main compute.
+- **Huey-Legacy:** Robot shell (currently paused; optional head/IO testing).
+- **Huey-Hub:** MacBook Pro 2017 (Win10) - quick file hops and tooling.
+- **Storage Hub:** Supermicro **X9QRI-F+** (quad Xeon) - archival/cold storage and lab data.
+- **Huey-Portable:** ASUS BR1100FKA 11.6″ 2-in-1 (N4500, LTE) - always-connected field node (Debian).
 
-*Naming convention:* hostnames commonly used are `HUEY‑PORTAL`, `HUEY‑CORE`, `HUEY‑LEGACY`, `HUEY‑HUB`. Adjust to taste.
+*Naming convention:* hostnames commonly used are `HUEY-PORTAL`, `HUEY-CORE`, `HUEY-LEGACY`, `HUEY-HUB`. Adjust to taste.
 
 ---
 
-## Quick start (10–20 minutes)
+## Quick start (10-20 minutes)
 
-This gets you a working HueyOS baseline on Debian 13.0 with sane defaults. Start on **Huey‑Portal** or **Huey‑Core**.
+This gets you a working HueyOS baseline on Debian 13.0 with sane defaults. Start on **Huey-Portal** or **Huey-Core**.
 
 ### 1) Install Debian 13.0 “Trixie” (UEFI, amd64)
 
 - Boot the official installer in **UEFI** mode.
 - Suggested layout (simple):
-  - `/` 32–64 GiB (ext4)
-  - `swap` 4–8 GiB
+  - `/` 32-64 GiB (ext4)
+  - `swap` 4-8 GiB
   - `/home` the rest (ext4)
 - Select *standard system utilities* + *SSH server*. Skip desktop if you want a lean headless base; otherwise **GNOME on Xorg** is the reference desktop.
 - Create user **`dlrp`** (or your own), leave root disabled or secured.
 
-> Tip: If using the iMac 5K (2017), **Xorg** is preferred and avoids Wayland quirks during bring‑up.
+> Tip: If using the iMac 5K (2017), **Xorg** is preferred and avoids Wayland quirks during bring-up.
 
 ### 2) First boot: base packages
 
@@ -130,7 +136,7 @@ stt    = { enabled = false }
 model = "CloudPyramid"
 ```
 
-### 5) Python userland (PyGPT‑net baseline)
+### 5) Python userland (PyGPT-net baseline)
 
 ```bash
 python3 -m venv ~/huey/.venv
@@ -146,7 +152,7 @@ deactivate
 
 ### 6) Local LLMs (Ollama or equivalent)
 
-The reference is **offline‑first**. Install your LLM runtime of choice (e.g., Ollama) and place models under `~/huey/models`. For AMD GPUs, a Vulkan backend is typically preferred; otherwise CPU is acceptable for first run. (See the **LLM Setup** page for backend specifics.)
+The reference is **offline-first**. Install your LLM runtime of choice (e.g., Ollama) and place models under `~/huey/models`. For AMD GPUs, a Vulkan backend is typically preferred; otherwise CPU is acceptable for first run. (See the **LLM Setup** page for backend specifics.)
 
 ### 7) First run
 
@@ -170,14 +176,14 @@ chmod +x ~/huey/bin/huey-run
 ~/huey/bin/huey-run
 ```
 
-You should see a basic confirmation message. Wire your actual orchestrator in later (Ollama server, PyGPT‑net app, etc.).
+You should see a basic confirmation message. Wire your actual orchestrator in later (Ollama server, PyGPT-net app, etc.).
 
 ---
 
 ## Optional: Reference desktop polish (GNOME on Xorg)
 
-- **Auto‑login (trusted single‑user setups):** enable auto‑login for the `dlrp` user in `gdm3`.  
-- **Backlight max on boot (laptops/all‑in‑ones):** choose the device under `/sys/class/backlight/*` with the largest `max_brightness` and write that value to `brightness` via a one‑shot systemd service.
+- **Auto-login (trusted single-user setups):** enable auto-login for the `dlrp` user in `gdm3`.  
+- **Backlight max on boot (laptops/all-in-ones):** choose the device under `/sys/class/backlight/*` with the largest `max_brightness` and write that value to `brightness` via a one-shot systemd service.
 - **Audio default sink:** force the PCH analog speaker as default with a small `pactl` script on login if detection is flaky.
 
 > Keep these tweaks in `~/huey/bin` or `/usr/local/sbin`, and track them in git so you can roll them forward.
@@ -186,13 +192,13 @@ You should see a basic confirmation message. Wire your actual orchestrator in la
 
 ## Kernel & Python (Oct 31 wave)
 
-This page is **valid today**. On **2025‑10‑31**, we adopt:
+This page is **valid today**. On **2025-10-31**, we adopt:
 
 - **Linux 6.17.x** (custom `-huey` config: ZSTD kernel, EFI/EFI_STUB, AMDGPU early KMS; debugging disabled for size)
 - **Python 3.14.x**
 - Early **Forky** pathfinders (select packages)
 
-If you want to pre‑stage:
+If you want to pre-stage:
 
 1) Ensure toolchain is present (already covered in base packages).  
 2) Build or install a 6.17.x kernel using your preferred method.  
@@ -206,7 +212,7 @@ If you want to pre‑stage:
 
 - Works on plain DHCP.  
 - Advanced setups: iMac as universal display node; Core node as primary compute; Supermicro as storage.  
-- For Wi‑Fi‑first nodes (Huey‑Portable), LTE can act as backup WAN; keep SSH access via keys.
+- For Wi-Fi-first nodes (Huey-Portable), LTE can act as backup WAN; keep SSH access via keys.
 
 ---
 
@@ -226,9 +232,9 @@ If you want to pre‑stage:
 
 ---
 
-## Troubleshooting (first‑boot cribs)
+## Troubleshooting (first-boot cribs)
 
-- **Desktop never logs in automatically:** Verify `gdm3` auto‑login and that you are on **Xorg** not Wayland if on iMac 5K.  
+- **Desktop never logs in automatically:** Verify `gdm3` auto-login and that you are on **Xorg** not Wayland if on iMac 5K.  
 - **Backlight stuck low:** Select the correct `/sys/class/backlight` device; many systems expose multiple.  
 - **Audio routes to the wrong sink:** Find the PCH analog sink with `pactl list short sinks` and set default via script.  
 - **GPU acceleration missing (AMD):** prefer Xorg, enable amdgpu early KMS via GRUB, and confirm Vulkan ICD is present.  
@@ -241,7 +247,7 @@ If you want to pre‑stage:
 - Read **[[Architecture]]** for the Cloud Pyramid and agent layout.  
 - See **[[Hardware]]** for validated parts and wiring notes.  
 - Follow **[[Action Plan]]** for the October 31 update details.  
-- Optional deep‑dives: **Kernel Build Guide**, **LLM Setup (AMD/CPU)**, **Huey‑Key Live USB**.
+- Optional deep-dives: **Kernel Build Guide**, **LLM Setup (AMD/CPU)**, **Huey-Key Live USB**.
 
 ---
 
@@ -257,8 +263,8 @@ A: Offline by default. APIs are optional and scoped.
 A: Not for day one. Stock Debian works. Custom kernels are for power users.
 
 **Q: Where does Huey store memory?**  
-A: Unified memory is SQLite by default (see `~/huey/mem/sqlite/huey.db`) with append‑only logs.
+A: Unified memory is SQLite by default (see `~/huey/mem/sqlite/huey.db`) with append-only logs.
 
 ---
 
-*Last updated:* 2025‑10‑25
+*Last updated:* 2025-10-25
