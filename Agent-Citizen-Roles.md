@@ -5,7 +5,7 @@ This page defines the role model for the <strong>Monkey-Head-Project (HueyOS)</s
 </blockquote>
 <p><strong>Project</strong> · Monkey-Head-Project (HueyOS)<br>
 <strong>Status Date</strong> · 2025-10-25<br>
-<strong>Related</strong> · [[Governance-and-Constitution]], [[Memory-Schema-v2]], [[Systemd-Units]], [[Security-and-Operations]]</p>
+<strong>Related</strong> · [[Governance-and-Constitution]]</p>
 <hr>
 <h2>1) Overview</h2>
 <p>HueyOS separates “thinking,” “checking,” and “doing”:</p>
