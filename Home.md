@@ -1,5 +1,3 @@
-```markdown
-<!-- Home.md -->
 # HueyOS
 
 > Offline-first embodied AI. AMD-leaning, Debian-based, built for lifelong learning with a constitutional governance core.
