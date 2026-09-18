@@ -86,4 +86,3 @@ Layers 1–3 make decisions. Layer 4 executes them and has no clause power. Full
 <sub>
 For the full page index, use the sidebar. To suggest a change to this page, open an issue against the main repository and link the page.
 </sub>
-```
