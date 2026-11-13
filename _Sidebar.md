@@ -1,5 +1,3 @@
-**[[Home|Monkey-Head-Project]]**
-
 *HueyOS Documentation*
 
 ---
